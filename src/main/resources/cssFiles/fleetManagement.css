@@ -1,0 +1,253 @@
+/* ==================== GLOBAL & FONTS ==================== */
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "Roboto", sans-serif;
+    -fx-background-color: #F4F6F9;
+}
+
+/* ==================== LEFT SIDEBAR ==================== */
+.sidebar {
+    -fx-background-color: #0F172A;
+}
+
+.sidebar-header {
+    -fx-padding: 20 18 18 18;
+    -fx-border-color: transparent transparent #1E293B transparent;
+    -fx-border-width: 1;
+}
+
+.brand-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #38BDF8;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+.nav-section-label {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 0.8px;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 13.5px;
+    -fx-padding: 11 18 11 18;
+    -fx-cursor: hand;
+    -fx-background-radius: 0;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-color: transparent;
+}
+
+.nav-button:hover {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #FFFFFF;
+}
+
+.nav-button-active {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-border-color: #38BDF8;
+}
+
+/* ==================== MAIN HEADER & FILTERS ==================== */
+.main-content {
+    -fx-background-color: #F8FAFC;
+}
+
+.page-title {
+    -fx-text-fill: #0F172A;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.filter-label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 13px;
+}
+
+.filter-combo {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-font-size: 12.5px;
+}
+
+/* ==================== CARDS ==================== */
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.04), 8, 0, 0, 2);
+}
+
+.card-title {
+    -fx-text-fill: #0F172A;
+    -fx-font-size: 15.5px;
+    -fx-font-weight: bold;
+}
+
+/* ==================== FORM CONTROLS ==================== */
+.field-label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 600;
+}
+
+.form-field, .form-combo {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 7 10 7 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: #0F172A;
+}
+
+.form-combo {
+    -fx-padding: 3 6 3 6;
+}
+
+.form-field:focused, .form-combo:focused {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #3B82F6;
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(three-pass-box, rgba(59, 130, 246, 0.25), 5, 0, 0, 0);
+}
+
+/* ==================== FORM BUTTONS ==================== */
+.btn-primary {
+    -fx-background-color: #1E3A8A;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 18 9 18;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.btn-secondary {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 8 16 8 16;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+/* ==================== TABLEVIEW STYLING ==================== */
+.fleet-table {
+    -fx-background-color: transparent;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.fleet-table .column-header-background {
+    -fx-background-color: #F1F5F9;
+    -fx-background-radius: 6 6 0 0;
+}
+
+.fleet-table .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+    -fx-padding: 10 8 10 8;
+}
+
+.fleet-table .column-header .label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.fleet-table .table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #F1F5F9 transparent;
+    -fx-cell-size: 56px;
+}
+
+.fleet-table .table-row-cell:odd {
+    -fx-background-color: #FAFAF9;
+}
+
+.fleet-table .table-row-cell:selected {
+    -fx-background-color: #EFF6FF;
+}
+
+.fleet-table .table-cell {
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 12.5px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 6 8 6 8;
+}
+
+/* ==================== STATUS BADGES & ACTION BUTTONS (FOR CELL FACTORIES) ==================== */
+.badge-active {
+    -fx-background-color: #DCFCE7;
+    -fx-text-fill: #15803D;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 9 3 9;
+    -fx-background-radius: 12;
+}
+
+.badge-inactive {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 9 3 9;
+    -fx-background-radius: 12;
+}
+
+.btn-table-edit {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #334155;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-padding: 2 10 2 10;
+    -fx-cursor: hand;
+}
+
+.btn-table-edit:hover {
+    -fx-background-color: #F1F5F9;
+}
+
+.btn-table-del {
+    -fx-background-color: #EF4444;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-radius: 4;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-padding: 2 11 2 11;
+    -fx-cursor: hand;
+}
+
+.btn-table-del:hover {
+    -fx-background-color: #DC2626;
+}
+

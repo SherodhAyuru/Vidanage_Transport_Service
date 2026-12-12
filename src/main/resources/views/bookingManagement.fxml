@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720.0" prefWidth="1280.0" styleClass="root-container" stylesheets="@../cssFiles/bookingManagement.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox prefWidth="230.0" styleClass="sidebar">
+            <VBox styleClass="brand-box">
+                <Label styleClass="brand-title" text="Vidanage TMS" />
+                <Label styleClass="brand-subtitle" text="Operations" />
+            </VBox>
+
+            <VBox spacing="4.0" styleClass="nav-section">
+                <Label styleClass="nav-header" text="OPERATIONS" />
+                <Button maxWidth="Infinity" styleClass="nav-btn" text="Dashboard" />
+                <Button maxWidth="Infinity" styleClass="nav-btn, nav-btn-active" text="Bookings &amp; Rentals" />
+                <Button maxWidth="Infinity" styleClass="nav-btn" text="Daily Driver Assign" />
+                <Button maxWidth="Infinity" styleClass="nav-btn" text="Daily Income Report" />
+                <Button maxWidth="Infinity" styleClass="nav-btn" text="Customers" />
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT AREA -->
+    <center>
+        <VBox spacing="20.0" styleClass="main-content">
+            <padding>
+                <Insets bottom="24.0" left="28.0" right="28.0" top="20.0" />
+            </padding>
+
+            <!-- TOP HEADER BAR -->
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="page-title" text="Vehicle Rental Bookings &amp; Payments" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label styleClass="user-info-label" text="Cashier: " />
+                <Label styleClass="user-info-value" text="kasun.cashier" />
+            </HBox>
+
+            <!-- TWO-COLUMN WORKSPACE -->
+            <HBox spacing="24.0" VBox.vgrow="ALWAYS">
+
+                <!-- LEFT CARD: NEW BOOKING WIZARD -->
+                <VBox minWidth="400.0" prefWidth="420.0" spacing="14.0" styleClass="card">
+                    <Label styleClass="card-title" text="New Booking Wizard (DFD 4.1 - 4.4)" />
+
+                    <!-- Step 1 -->
+                    <VBox spacing="5.0">
+                        <Label styleClass="field-label" text="1. Select Customer (Process 4.1 Check) *" />
+                        <ComboBox maxWidth="Infinity" promptText="Nimal Perera (198912345678) — VERIFIED OK" styleClass="custom-combo" />
+                    </VBox>
+
+                    <!-- Step 2: Rental Basis & Category -->
+                    <HBox spacing="12.0">
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label styleClass="field-label" text="2. Rental Basis *" />
+                            <ComboBox maxWidth="Infinity" promptText="Daily Basis" styleClass="custom-combo, combo-focused" />
+                        </VBox>
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label styleClass="field-label" text="Category Filter" />
+                            <ComboBox maxWidth="Infinity" promptText="Sedan Car" styleClass="custom-combo" />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Dates -->
+                    <HBox spacing="12.0">
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label styleClass="field-label" text="Start Date *" />
+                            <TextField styleClass="custom-input" text="2026-11-18" />
+                        </VBox>
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label styleClass="field-label" text="End Date *" />
+                            <TextField styleClass="custom-input" text="2026-11-21" />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Step 3 -->
+                    <VBox spacing="5.0">
+                        <Label styleClass="field-label" text="3. Available Vehicle (Process 4.2 Conflict Check) *" />
+                        <ComboBox maxWidth="Infinity" promptText="WP CAB-4512 — Toyota Axio (LKR 8,500/day)" styleClass="custom-combo" />
+                    </VBox>
+
+                    <!-- Auto-Calculation Banner -->
+                    <VBox spacing="2.0" styleClass="calc-box">
+                        <Label styleClass="calc-title" text="Auto-Calculation (Process 4.3): 3 Days × LKR" />
+                        <Label styleClass="calc-title" text="8,500 = LKR 25,500.00" />
+                    </VBox>
+
+                    <!-- Totals -->
+                    <HBox spacing="12.0">
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label styleClass="field-label" text="Total Amount (LKR)" />
+                            <TextField editable="false" styleClass="custom-input, input-bold" text="25,500.00" />
+                        </VBox>
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label styleClass="field-label" text="Advance Paid (LKR)" />
+                            <TextField styleClass="custom-input, input-focused" text="10,000.00" />
+                        </VBox>
+                    </HBox>
+
+                    <!-- Action Buttons -->
+                    <HBox spacing="10.0">
+                        <padding>
+                            <Insets top="6.0" />
+                        </padding>
+                        <Button styleClass="btn-primary" text="Confirm &amp; Save Booking" />
+                        <Button styleClass="btn-secondary" text="Reset" />
+                    </HBox>
+                </VBox>
+
+                <!-- RIGHT COLUMN: ALERT + BOOKINGS TABLE -->
+                <VBox spacing="16.0" HBox.hgrow="ALWAYS">
+
+                    <!-- Warning Alert Banner -->
+                    <VBox styleClass="alert-danger">
+                        <Label styleClass="alert-text" text="Double-Booking Prevention Active: Vehicles with overlapping start_date to end_date in ACTIVE status are automatically blocked from selection." wrapText="true" />
+                    </VBox>
+
+                    <!-- Active & Recent Bookings Card -->
+                    <VBox spacing="14.0" styleClass="card">
+                        <Label styleClass="card-title" text="Active &amp; Recent Bookings (D5: bookings — Process 4.5 Management)" />
+
+                        <!-- Custom Styled Table Header -->
+                        <GridPane styleClass="table-header">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="10" />
+                                <ColumnConstraints percentWidth="18" />
+                                <ColumnConstraints percentWidth="15" />
+                                <ColumnConstraints percentWidth="17" />
+                                <ColumnConstraints percentWidth="15" />
+                                <ColumnConstraints percentWidth="12" />
+                                <ColumnConstraints percentWidth="13" />
+                            </columnConstraints>
+                            <Label styleClass="th-label" text="ID" GridPane.columnIndex="0" />
+                            <Label styleClass="th-label" text="Customer" GridPane.columnIndex="1" />
+                            <Label styleClass="th-label" text="Vehicle" GridPane.columnIndex="2" />
+                            <Label styleClass="th-label" text="Dates (Basis)" GridPane.columnIndex="3" />
+                            <Label styleClass="th-label" text="Total / Paid" GridPane.columnIndex="4" />
+                            <Label styleClass="th-label" text="Status" GridPane.columnIndex="5" />
+                            <Label styleClass="th-label" text="Actions (4.5)" GridPane.columnIndex="6" />
+                     <rowConstraints>
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+
+                        <!-- ROW 1: #1042 -->
+                        <GridPane alignment="CENTER_LEFT" styleClass="table-row">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="10" />
+                                <ColumnConstraints percentWidth="18" />
+                                <ColumnConstraints percentWidth="15" />
+                                <ColumnConstraints percentWidth="17" />
+                                <ColumnConstraints percentWidth="15" />
+                                <ColumnConstraints percentWidth="12" />
+                                <ColumnConstraints percentWidth="13" />
+                            </columnConstraints>
+                            <Label styleClass="td-text" text="#1042" GridPane.columnIndex="0" />
+                            <Label styleClass="td-text" text="Nimal Perera" wrapText="true" GridPane.columnIndex="1" />
+                            <VBox GridPane.columnIndex="2">
+                                <Label styleClass="td-bold" text="WP" />
+                                <Label styleClass="td-bold" text="CAB-4512" />
+                            </VBox>
+                            <VBox GridPane.columnIndex="3">
+                                <Label styleClass="td-text" text="15 Nov–17" />
+                                <Label styleClass="td-text" text="Nov (Daily)" />
+                            </VBox>
+                            <VBox GridPane.columnIndex="4">
+                                <Label styleClass="td-bold" text="17,000 /" />
+                                <Label styleClass="td-bold" text="5,000" />
+                                <Label styleClass="td-danger-small" text="Bal: 12,000" />
+                            </VBox>
+                            <HBox alignment="CENTER_LEFT" GridPane.columnIndex="5">
+                                <Label styleClass="badge-blue" text="Booked" />
+                            </HBox>
+                            <VBox spacing="4.0" GridPane.columnIndex="6">
+                                <Button styleClass="btn-xs-green" text="+Pay" />
+                                <Button styleClass="btn-xs-outline" text="Return" />
+                            </VBox>
+                     <rowConstraints>
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+
+                        <!-- ROW 2: #1041 -->
+                        <GridPane alignment="CENTER_LEFT" styleClass="table-row">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="10" />
+                                <ColumnConstraints percentWidth="18" />
+                                <ColumnConstraints percentWidth="15" />
+                                <ColumnConstraints percentWidth="17" />
+                                <ColumnConstraints percentWidth="15" />
+                                <ColumnConstraints percentWidth="12" />
+                                <ColumnConstraints percentWidth="13" />
+                            </columnConstraints>
+                            <Label styleClass="td-text" text="#1041" GridPane.columnIndex="0" />
+                            <VBox GridPane.columnIndex="1">
+                                <Label styleClass="td-text" text="K." />
+                                <Label styleClass="td-text" text="Jayawardena" />
+                            </VBox>
+                            <VBox GridPane.columnIndex="2">
+                                <Label styleClass="td-bold" text="WP" />
+                                <Label styleClass="td-bold" text="BJA-3310" />
+                            </VBox>
+                            <VBox GridPane.columnIndex="3">
+                                <Label styleClass="td-text" text="05 Nov–05" />
+                                <Label styleClass="td-text" text="Dec (Monthly)" />
+                            </VBox>
+                            <VBox GridPane.columnIndex="4">
+                                <Label styleClass="td-bold" text="32,000 /" />
+                                <Label styleClass="td-bold" text="32,000" />
+                                <Label styleClass="td-success-small" text="Settled" />
+                            </VBox>
+                            <HBox alignment="CENTER_LEFT" GridPane.columnIndex="5">
+                                <Label styleClass="badge-blue" text="Booked" />
+                            </HBox>
+                            <VBox spacing="4.0" GridPane.columnIndex="6">
+                                <Button styleClass="btn-xs-outline" text="Return" />
+                                <Button styleClass="btn-xs-red" text="Cancel" />
+                            </VBox>
+                     <rowConstraints>
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+
+                        <!-- ROW 3: #1038 -->
+                        <GridPane alignment="CENTER_LEFT" styleClass="table-row-last">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="10" />
+                                <ColumnConstraints percentWidth="18" />
+                                <ColumnConstraints percentWidth="15" />
+                                <ColumnConstraints percentWidth="17" />
+                                <ColumnConstraints percentWidth="15" />
+                                <ColumnConstraints percentWidth="12" />
+                                <ColumnConstraints percentWidth="13" />
+                            </columnConstraints>
+                            <Label styleClass="td-text" text="#1038" GridPane.columnIndex="0" />
+                            <Label styleClass="td-text" text="A. S. De Silva" GridPane.columnIndex="1" />
+                            <VBox GridPane.columnIndex="2">
+                                <Label styleClass="td-bold" text="WP" />
+                                <Label styleClass="td-bold" text="LM-1094" />
+                            </VBox>
+                            <VBox GridPane.columnIndex="3">
+                                <Label styleClass="td-text" text="10 Nov–12" />
+                                <Label styleClass="td-text" text="Nov (Daily)" />
+                            </VBox>
+                            <VBox GridPane.columnIndex="4">
+                                <Label styleClass="td-bold" text="24,000 /" />
+                                <Label styleClass="td-bold" text="24,000" />
+                            </VBox>
+                            <HBox alignment="CENTER_LEFT" GridPane.columnIndex="5">
+                                <Label styleClass="badge-green" text="Returned" />
+                            </HBox>
+                            <Label styleClass="td-muted" text="Closed" GridPane.columnIndex="6" />
+                     <rowConstraints>
+                        <RowConstraints />
+                     </rowConstraints>
+                        </GridPane>
+
+                    </VBox>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

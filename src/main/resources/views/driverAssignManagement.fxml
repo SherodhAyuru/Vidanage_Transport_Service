@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720.0" prefWidth="1280.0" styleClass="root-pane" stylesheets="@../cssFiles/driverAssignManagement.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26">
+    
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox prefWidth="230.0" spacing="6.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="20.0" left="16.0" right="16.0" top="24.0" />
+            </padding>
+            
+            <!-- Brand Header -->
+            <VBox spacing="2.0">
+                <Label styleClass="brand-title" text="Vidanage TMS" />
+                <Label styleClass="brand-subtitle" text="Operations" />
+            </VBox>
+            
+            <Separator styleClass="sidebar-separator">
+                <VBox.margin>
+                    <Insets bottom="16.0" top="14.0" />
+                </VBox.margin>
+            </Separator>
+            
+            <Label styleClass="nav-section-label" text="OPERATIONS">
+                <VBox.margin>
+                    <Insets bottom="6.0" left="8.0" />
+                </VBox.margin>
+            </Label>
+            
+            <!-- Navigation Buttons -->
+            <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Dashboard" />
+            <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Bookings &amp; Rentals" />
+            <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn, nav-btn-active" text="Daily Driver Assign" />
+            <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Daily Income Report" />
+            <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Customers" />
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT AREA -->
+    <center>
+        <VBox spacing="20.0" styleClass="main-content" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
+            </padding>
+            
+            <!-- Top Header Bar -->
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label styleClass="page-title" text="Daily Driver Assignment Schedule" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label styleClass="date-label" text="Selected Work Date:" />
+                <DatePicker fx:id="workDatePicker" prefWidth="165.0" promptText="2026-11-15" styleClass="custom-date-picker" />
+            </HBox>
+            
+            <!-- Two-Column Workspace -->
+            <HBox spacing="24.0" VBox.vgrow="ALWAYS">
+                
+                <!-- LEFT CARD: Assign Driver Form -->
+                <VBox minWidth="340.0" prefWidth="360.0" spacing="14.0" styleClass="card">
+                    <padding>
+                        <Insets bottom="22.0" left="22.0" right="22.0" top="22.0" />
+                    </padding>
+                    
+                    <Label styleClass="card-title" text="Assign Driver to Vehicle (DFD 5.1 – 5.3)" />
+                    
+                    <!-- Blue Info Alert Box -->
+                    <VBox styleClass="info-box">
+                        <padding>
+                            <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
+                        </padding>
+                        <Label styleClass="info-text" text="Showing only free vehicles (not booked or assigned) and free drivers for 15 Nov 2026." wrapText="true" />
+                    </VBox>
+                    
+                    <!-- Available Vehicle -->
+                    <VBox spacing="6.0">
+                        <Label styleClass="field-label" text="Available Vehicle (Unassigned Today) *" />
+                        <ComboBox fx:id="vehicleComboBox" maxWidth="1.7976931348623157E308" promptText="WP LM-1094 — Isuzu Elf (Lorry)" styleClass="custom-combo" />
+                    </VBox>
+                    
+                    <!-- Available Driver -->
+                    <VBox spacing="6.0">
+                        <Label styleClass="field-label" text="Available Driver (Unassigned Today) *" />
+                        <ComboBox fx:id="driverComboBox" maxWidth="1.7976931348623157E308" promptText="R. M. Bandara (Lic: B6120944)" styleClass="custom-combo" />
+                    </VBox>
+                    
+                    <!-- Day's Trip Income -->
+                    <VBox spacing="6.0">
+                        <Label styleClass="field-label" text="Day's Trip Income (LKR) (Optional at start)" />
+                        <TextField fx:id="incomeField" promptText="0.00" styleClass="custom-textfield" text="0.00" />
+                    </VBox>
+                    
+                    <!-- Route / Duty Notes -->
+                    <VBox spacing="6.0">
+                        <Label styleClass="field-label" text="Route / Duty Notes" />
+                        <TextArea fx:id="notesArea" prefHeight="85.0" promptText="Enter route or duty details..." styleClass="custom-textarea" text="Colombo Port cargo delivery hire" wrapText="true" />
+                    </VBox>
+                    
+                    <!-- Submit Button -->
+                    <Button fx:id="assignBtn" mnemonicParsing="false" styleClass="btn-success" text="Assign Pair for Date">
+                        <VBox.margin>
+                            <Insets top="4.0" />
+                        </VBox.margin>
+                    </Button>
+                </VBox>
+                
+                <!-- RIGHT CARD: Assigned Pairs Table -->
+                <VBox spacing="16.0" styleClass="card" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="22.0" left="22.0" right="22.0" top="22.0" />
+                    </padding>
+                    
+                    <Label styleClass="card-title" text="Assigned Pairs for 15 Nov 2026 (D6: assignments — Process 5.4 Update/Remove)" />
+                    
+                    <TableView fx:id="assignmentsTable" styleClass="custom-table" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colVehicle" prefWidth="150.0" text="Vehicle&#10;(Category)" />
+                            <TableColumn fx:id="colDriver" prefWidth="135.0" text="Assigned&#10;Driver" />
+                            <TableColumn fx:id="colIncome" prefWidth="145.0" text="Day's Income (LKR)" />
+                            <TableColumn fx:id="colNotes" prefWidth="175.0" text="Notes" />
+                            <TableColumn fx:id="colActions" prefWidth="110.0" text="Actions (5.4)" />
+                        </columns>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                        </columnResizePolicy>
+                    </TableView>
+                </VBox>
+                
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

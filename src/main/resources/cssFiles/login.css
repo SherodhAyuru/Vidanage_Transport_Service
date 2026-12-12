@@ -1,0 +1,112 @@
+
+.root-pane {
+    -fx-background-color: linear-gradient(to bottom right, #DCE4F2, #E6ECF5);
+    -fx-font-family: "Segoe UI", "Inter", "System", sans-serif;
+}
+
+
+.login-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 24, 0, 0, 8);
+}
+
+.top-accent-bar {
+    -fx-background-color: #1E3A8A;
+    -fx-background-radius: 16 16 0 0;
+    -fx-min-height: 6px;
+    -fx-pref-height: 6px;
+    -fx-max-height: 6px;
+}
+
+.card-content {
+    -fx-padding: 36 44 36 44;
+}
+
+.title-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.subtitle-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6B7280;
+}
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #374151;
+}
+
+.input-field {
+    -fx-background-color: #F3F4F6;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 11 14 11 14;
+    -fx-font-size: 14px;
+    -fx-text-fill: #1F2937;
+}
+
+.input-field:focused {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #1E3A8A;
+    -fx-border-width: 1.5px;
+}
+
+.session-checkbox {
+    -fx-font-size: 13px;
+    -fx-text-fill: #4B5563;
+}
+
+.session-checkbox .box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #9CA3AF;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-pref-width: 16px;
+    -fx-pref-height: 16px;
+}
+
+.session-checkbox:selected .box {
+    -fx-background-color: #111827;
+    -fx-border-color: #111827;
+}
+
+.session-checkbox:selected .mark {
+    -fx-background-color: transparent;
+}
+
+/* Primary Action Button */
+.sign-in-button {
+    -fx-background-color: #1E3A8A;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 13 20 13 20;
+    -fx-cursor: hand;
+}
+
+.sign-in-button:hover {
+    -fx-background-color: #172554;
+}
+
+.sign-in-button:pressed {
+    -fx-background-color: #1E40AF;
+}
+
+.card-divider .line {
+    -fx-border-color: #F1F5F9;
+    -fx-border-width: 1 0 0 0;
+}
+
+.footer-label {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #6B7280;
+    -fx-line-spacing: 3px;
+}
+

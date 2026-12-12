@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="600.0" prefWidth="800.0" styleClass="root-pane" stylesheets="@../cssFiles/login.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.vidanagetransportservice.controller.LoginController">
+   <children>
+      <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="480.0" styleClass="login-card">
+         <children>
+            <!-- Top Navy Accent Bar -->
+            <Region prefHeight="6.0" style="-fx-background-color: #1E3A8A;" styleClass="top-accent-bar" />
+            
+            <!-- Inner Card Content -->
+            <VBox spacing="18.0" styleClass="card-content">
+               <children>
+                  <!-- Title & Subtitle -->
+                  <VBox alignment="CENTER" spacing="6.0">
+                     <children>
+                        <Label styleClass="title-label" text="Vidanage Transport Service" />
+                        <Label styleClass="subtitle-label" text="Fleet, Booking &amp; Operations Portal" />
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </VBox>
+                  
+                  <!-- Username Input -->
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="Username" />
+                        <TextField fx:id="txtUsername" promptText="Enter username" styleClass="input-field" />
+                     </children>
+                  </VBox>
+                  
+                  <!-- Password Input -->
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="field-label" text="Password" />
+                        <PasswordField fx:id="txtPassword" promptText="Enter password" styleClass="input-field" />
+                     </children>
+                  </VBox>
+                  
+                  <!-- Sign In Button -->
+                  <Button fx:id="btnSignIn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="sign-in-button" text="Sign In to System">
+                     <VBox.margin>
+                        <Insets top="6.0" />
+                     </VBox.margin>
+                  </Button>
+                  
+                  <!-- Divider Line -->
+                  <Separator styleClass="card-divider">
+                     <VBox.margin>
+                        <Insets top="12.0" />
+                     </VBox.margin>
+                  </Separator>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</StackPane>

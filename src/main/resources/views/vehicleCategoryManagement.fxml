@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720.0" prefWidth="1280.0" styleClass="root-pane" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox prefWidth="240.0" styleClass="sidebar">
+            <!-- Brand Header -->
+            <VBox spacing="2.0" styleClass="sidebar-header">
+                <Label styleClass="brand-title" text="Vidanage TMS" />
+                <Label styleClass="brand-subtitle" text="Owner Admin" />
+            </VBox>
+
+            <!-- Operations Group -->
+            <Label styleClass="sidebar-section-label" text="OPERATIONS">
+                <VBox.margin>
+                    <Insets top="20.0" />
+                </VBox.margin>
+            </Label>
+            <Button maxWidth="Infinity" styleClass="nav-button" text="Dashboard" />
+            <Button maxWidth="Infinity" styleClass="nav-button" text="Bookings &amp; Rentals" />
+            <Button maxWidth="Infinity" styleClass="nav-button" text="Daily Driver Assign" />
+            <Button maxWidth="Infinity" styleClass="nav-button" text="Daily Income Report" />
+            <Button maxWidth="Infinity" styleClass="nav-button" text="Customers" />
+
+            <!-- Owner Administration Group -->
+            <Label styleClass="sidebar-section-label" text="OWNER ADMINISTRATION">
+                <VBox.margin>
+                    <Insets top="24.0" />
+                </VBox.margin>
+            </Label>
+            <Button maxWidth="Infinity" styleClass="nav-button, nav-button-active" text="Vehicle Categories" />
+            <Button maxWidth="Infinity" styleClass="nav-button" text="Fleet Vehicles" />
+            <Button maxWidth="Infinity" styleClass="nav-button" text="Drivers Management" />
+            <Button maxWidth="Infinity" styleClass="nav-button" text="Cashiers &amp; Access" />
+            <Button maxWidth="Infinity" styleClass="nav-button" text="Salary Payments" />
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT AREA -->
+    <center>
+        <VBox spacing="24.0" styleClass="main-content">
+            <padding>
+                <Insets bottom="30.0" left="32.0" right="32.0" top="28.0" />
+            </padding>
+
+            <!-- Top Header Bar -->
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="page-title" text="Vehicle Category Management" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label styleClass="access-badge" text="Owner Access Only" />
+            </HBox>
+
+            <!-- Cards Container -->
+            <HBox alignment="TOP_LEFT" spacing="24.0" VBox.vgrow="ALWAYS">
+                
+                <!-- LEFT CARD: Add / Edit Category Form -->
+                <VBox prefWidth="360.0" spacing="16.0" styleClass="card">
+                    <padding>
+                        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+                    </padding>
+
+                    <Label styleClass="card-title" text="Add / Edit Category" />
+
+                    <!-- Category ID -->
+                    <VBox spacing="6.0">
+                        <Label styleClass="field-label" text="Category ID (Auto)" />
+                        <TextField editable="false" styleClass="text-input, readonly-input" text="CAT-005" />
+                    </VBox>
+
+                    <!-- Category Name -->
+                    <VBox spacing="6.0">
+                        <Label styleClass="field-label" text="Category Name *" />
+                        <TextField styleClass="text-input" text="Passenger Van" />
+                    </VBox>
+
+                    <!-- Description -->
+                    <VBox spacing="6.0">
+                        <Label styleClass="field-label" text="Description" />
+                        <TextArea prefHeight="95.0" styleClass="text-area-input" text="10-15 seater vans for group hires and monthly staff transport." wrapText="true" />
+                    </VBox>
+
+                    <!-- Action Buttons -->
+                    <HBox spacing="10.0">
+                        <VBox.margin>
+                            <Insets top="4.0" />
+                        </VBox.margin>
+                        <Button styleClass="btn-primary" text="Save Category" />
+                        <Button styleClass="btn-secondary" text="Clear" />
+                    </HBox>
+                </VBox>
+
+                <!-- RIGHT CARD: Registered Vehicle Categories Table -->
+                <VBox spacing="16.0" styleClass="card" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+                    </padding>
+
+                    <Label styleClass="card-title" text="Registered Vehicle Categories (D1: categories)" />
+
+                    <TableView fx:id="categoryTable" styleClass="custom-table" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn prefWidth="50.0" text="ID" />
+                            <TableColumn prefWidth="130.0" text="Category Name" />
+                            <TableColumn prefWidth="280.0" text="Description" />
+                            <TableColumn prefWidth="130.0" text="Vehicles Count" />
+                            <TableColumn prefWidth="110.0" text="Actions" />
+                        </columns>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                        </columnResizePolicy>
+                    </TableView>
+                </VBox>
+
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

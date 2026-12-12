@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="root-pane" stylesheets="@../cssFiles/customerManagement.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox prefWidth="220" styleClass="sidebar">
+            <VBox styleClass="brand-header">
+                <Label styleClass="brand-title" text="Vidanage TMS" />
+                <Label styleClass="brand-subtitle" text="Operations" />
+            </VBox>
+
+            <Label styleClass="nav-section-label" text="OPERATIONS" />
+            
+            <Button maxWidth="Infinity" styleClass="nav-item" text="Dashboard" />
+            <Button maxWidth="Infinity" styleClass="nav-item" text="Bookings &amp; Rentals" />
+            <Button maxWidth="Infinity" styleClass="nav-item" text="Daily Driver Assign" />
+            <Button maxWidth="Infinity" styleClass="nav-item" text="Daily Income Report" />
+            <Button maxWidth="Infinity" styleClass="nav-item, nav-item-active" text="Customers" />
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT AREA -->
+    <center>
+        <VBox spacing="20" styleClass="main-container">
+            
+            <!-- TOP BAR -->
+            <HBox alignment="CENTER_LEFT" spacing="15" styleClass="top-header">
+                <Label styleClass="page-title" text="Customer Management &amp; Blocklist" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label styleClass="search-label" text="Search:" />
+                <TextField prefWidth="200" promptText="[ NIC / Name / Phone... ]" styleClass="search-input" />
+                <Button styleClass="btn-primary" text="Search" />
+            </HBox>
+
+            <!-- TWO-COLUMN CONTENT -->
+            <HBox alignment="TOP_LEFT" spacing="20" VBox.vgrow="ALWAYS">
+                
+                <!-- LEFT CARD: REGISTER / UPDATE FORM -->
+                <VBox prefWidth="340" spacing="12" styleClass="card">
+                    <Label styleClass="card-title" text="Register / Update Customer" />
+
+                    <VBox spacing="5">
+                        <Label styleClass="field-label" text="Customer Full Name *" />
+                        <TextField styleClass="form-input" text="Nimal Shantha Perera" />
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label styleClass="field-label" text="NIC Number *" />
+                        <TextField styleClass="form-input" text="198912345678" />
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label styleClass="field-label" text="Contact Phone *" />
+                        <TextField styleClass="form-input" text="077-2345678" />
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label styleClass="field-label" text="Residential Address *" />
+                        <TextArea prefRowCount="3" styleClass="form-textarea" text="No. 45, Galle Road, Panadura" wrapText="true" />
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label styleClass="field-label" text="Account Restriction" />
+                        <ComboBox maxWidth="Infinity" styleClass="form-combo" value="Allowed (Not Blocked)" />
+                    </VBox>
+
+                    <HBox spacing="10" styleClass="form-actions">
+                        <Button styleClass="btn-primary" text="Save Customer" />
+                        <Button styleClass="btn-secondary" text="Clear" />
+                    </HBox>
+                </VBox>
+
+                <!-- RIGHT CARD: REGISTERED CUSTOMERS TABLE -->
+                <VBox spacing="15" styleClass="card" HBox.hgrow="ALWAYS">
+                    <Label styleClass="card-title" text="Registered Customers (D4: customers)" />
+
+                    <GridPane hgap="10" styleClass="custom-table" vgap="0">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="18" />
+                            <ColumnConstraints percentWidth="18" />
+                            <ColumnConstraints percentWidth="16" />
+                            <ColumnConstraints percentWidth="24" />
+                            <ColumnConstraints percentWidth="12" />
+                            <ColumnConstraints percentWidth="12" />
+                        </columnConstraints>
+
+                        <!-- TABLE HEADER -->
+                        <HBox styleClass="table-header" GridPane.columnSpan="6" GridPane.rowIndex="0">
+                            <Label maxWidth="Infinity" text="Name" HBox.hgrow="ALWAYS" />
+                        </HBox>
+                        <Label styleClass="th" text="Name" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <Label styleClass="th" text="NIC" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label styleClass="th" text="Phone" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <Label styleClass="th" text="Address" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                        <Label styleClass="th" text="Status" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+                        <Label styleClass="th" text="Actions" GridPane.columnIndex="5" GridPane.rowIndex="0" />
+
+                        <!-- ROW 1 -->
+                        <Label styleClass="td, td-bold" text="Nimal Perera" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <Label styleClass="td" text="198912345678" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label styleClass="td" text="077-2345678" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <Label styleClass="td" text="No. 45, Galle Rd,&#10;Panadura" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                        <StackPane alignment="CENTER_LEFT" styleClass="td" GridPane.columnIndex="4" GridPane.rowIndex="1">
+                            <Label styleClass="badge-allowed" text="Allowed" />
+                        </StackPane>
+                        <VBox spacing="4" styleClass="td" GridPane.columnIndex="5" GridPane.rowIndex="1">
+                            <Button styleClass="btn-xs-edit" text="Edit" />
+                            <Button styleClass="btn-xs-block" text="Block" />
+                        </VBox>
+
+                        <!-- ROW 2 -->
+                        <Label styleClass="td, td-bold" text="K.&#10;Jayawardena" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <Label styleClass="td" text="199256781234" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label styleClass="td" text="071-9876543" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                        <Label styleClass="td" text="12/B, Temple Rd,&#10;Kalutara" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                        <StackPane alignment="CENTER_LEFT" styleClass="td" GridPane.columnIndex="4" GridPane.rowIndex="2">
+                            <Label styleClass="badge-allowed" text="Allowed" />
+                        </StackPane>
+                        <VBox spacing="4" styleClass="td" GridPane.columnIndex="5" GridPane.rowIndex="2">
+                            <Button styleClass="btn-xs-edit" text="Edit" />
+                            <Button styleClass="btn-xs-block" text="Block" />
+                        </VBox>
+
+                        <!-- ROW 3 (BLOCKED ROW) -->
+                        <Region styleClass="row-blocked-bg" GridPane.columnSpan="6" GridPane.rowIndex="3" />
+                        <Label styleClass="td, td-bold" text="M. R.&#10;Fernando" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <Label styleClass="td" text="198534567890" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <Label styleClass="td" text="076-5544332" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                        <Label styleClass="td" text="88, Station Rd,&#10;Moratuwa" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                        <StackPane alignment="CENTER_LEFT" styleClass="td" GridPane.columnIndex="4" GridPane.rowIndex="3">
+                            <Label styleClass="badge-blocked" text="BLOCKED" />
+                        </StackPane>
+                        <VBox spacing="4" styleClass="td" GridPane.columnIndex="5" GridPane.rowIndex="3">
+                            <Button styleClass="btn-xs-edit" text="Edit" />
+                            <Button styleClass="btn-xs-unblock" text="Unblock" />
+                        </VBox>
+                  <rowConstraints>
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                     <RowConstraints />
+                  </rowConstraints>
+                    </GridPane>
+                </VBox>
+
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

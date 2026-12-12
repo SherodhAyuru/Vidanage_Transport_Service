@@ -1,0 +1,257 @@
+/* =========================================
+   GLOBAL & ROOT STYLES
+   ========================================= */
+.root-pane {
+    -fx-font-family: "Segoe UI", "Inter", "Roboto", sans-serif;
+    -fx-background-color: #f3f5f9;
+}
+
+/* =========================================
+   LEFT SIDEBAR
+   ========================================= */
+.sidebar {
+    -fx-background-color: #0f172a;
+}
+
+.brand-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #38bdf8;
+    -fx-font-size: 12px;
+    -fx-padding: 2 0 0 0;
+}
+
+.sidebar-divider *.line {
+    -fx-border-color: #1e293b;
+    -fx-border-width: 1 0 0 0;
+}
+
+.nav-section-header {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 0.8px;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13.5px;
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #ffffff;
+}
+
+.nav-button-active {
+    -fx-background-color: linear-gradient(to right, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.08));
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-border-color: #38bdf8;
+    -fx-border-width: 0 0 0 3;
+    -fx-background-radius: 0 6 6 0;
+}
+
+/* =========================================
+   TOP HEADER BAR
+   ========================================= */
+.top-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.page-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.date-meta-label {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+}
+
+.date-meta-value {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.primary-btn {
+    -fx-background-color: #1d4ed8;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 16 7 16;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.primary-btn:hover {
+    -fx-background-color: #1e40af;
+}
+
+/* =========================================
+   MAIN REPORT CARD
+   ========================================= */
+.report-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.05), 10, 0, 0, 2);
+}
+
+.report-company-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.report-subheader {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12.5px;
+}
+
+.total-badge {
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 6;
+    -fx-padding: 9 18 9 18;
+}
+
+.total-badge-text {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.report-divider *.line {
+    -fx-border-color: #0f172a;
+    -fx-border-width: 1.5 0 0 0;
+}
+
+/* =========================================
+   SECTION HEADINGS
+   ========================================= */
+.section-heading-blue {
+    -fx-text-fill: #1d4ed8;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.section-heading-orange {
+    -fx-text-fill: #c2410c;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* =========================================
+   TABLEVIEW STYLING
+   ========================================= */
+.report-table {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent;
+    -fx-table-cell-border-color: #e2e8f0;
+}
+
+.report-table .column-header-background {
+    -fx-background-color: #f1f5f9;
+}
+
+.report-table .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1 0 1 0;
+    -fx-size: 38px;
+}
+
+.report-table .column-header .label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 0 0 10;
+}
+
+.report-table .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-cell-size: 38px;
+    -fx-border-color: #f1f5f9;
+    -fx-border-width: 0 0 1 0;
+}
+
+.report-table .table-row-cell:odd {
+    -fx-background-color: #fafbfc;
+}
+
+.report-table .table-row-cell:hover {
+    -fx-background-color: #f1f5f9;
+}
+
+.report-table .table-cell {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12.5px;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 10 0 10;
+}
+
+/* Bold first column (Vehicle Plate) */
+.col-bold .table-cell {
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+
+/* Right-aligned Income column & header */
+.col-right .label {
+    -fx-alignment: CENTER-RIGHT;
+    -fx-padding: 0 12 0 0;
+}
+
+.col-right .table-cell {
+    -fx-alignment: CENTER-RIGHT;
+    -fx-padding: 0 12 0 0;
+}
+
+/* Hide empty filler area & scrollbars when rows fit */
+.report-table .filler {
+    -fx-background-color: #f1f5f9;
+}
+
+.report-table .virtual-flow .scroll-bar:vertical,
+.report-table .virtual-flow .scroll-bar:horizontal {
+    -fx-opacity: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
+
+/* =========================================
+   TABLE SUMMARY FOOTER
+   ========================================= */
+.table-footer-bar {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1 0 1 0;
+}
+
+.footer-total-label {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
+.footer-total-value {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
